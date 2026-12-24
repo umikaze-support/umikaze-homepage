@@ -320,6 +320,20 @@ p { margin: 0 0 1em; }
 @media (min-width: 768px) { .google-form { height: 2700px; } }
 .form-fallback { text-align: center; font-size: 14px; color: var(--muted); margin-top: 1em; }
 
+/* ---------- スマホの改行 ----------
+   最後の行に一文字だけ残らないようにする設定（スマホだけに効きます） */
+@media (max-width: 767px) {
+  p, li, summary, .values span, .flow span, .contact-note { text-wrap: pretty; }
+  h1, h2, h3, h4, .center-text, .trouble-card .a, .philosophy p, .profile-role, .motto-text, .contact-note, .form-fallback,
+  .values strong, .values span, .flow span, .faq summary, .trouble-card .q, .plan-price, .record-note {
+    text-wrap: balance; word-break: auto-phrase; overflow-wrap: anywhere;
+  }
+  .step-head h3 { word-break: normal; }
+  .step-head h3 small { display: inline-block; }
+  .hero-title { font-size: min(24px, 6.1vw); letter-spacing: .02em; }
+  .hero-date { font-size: min(15px, 4.1vw); }
+}
+
 /* ---------- フッター ---------- */
 .site-footer { background: var(--navy); color: #d7e6f2; text-align: center; padding: 48px 20px 32px; font-size: 14px; }
 .site-footer img { width: 34px; margin: 0 auto 10px; filter: brightness(0) invert(1); opacity: .9; }
