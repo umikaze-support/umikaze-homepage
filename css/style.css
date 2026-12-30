@@ -146,6 +146,8 @@ p { margin: 0 0 1em; }
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(15, 58, 92, .06);
 }
+/* イラスト（チラシと同じ絵）。大きさは height の数字で調整 */
+.trouble-img { height: 144px; width: auto; margin: 22px auto 0; }
 .trouble-card .q { padding: 22px 22px 18px; margin: 0; flex: 1; font-weight: 500; position: relative; padding-left: 58px; }
 .trouble-card .q::before {
   content: "Q"; position: absolute; left: 20px; top: 20px; width: 28px; height: 28px; border-radius: 50%;
@@ -157,8 +159,8 @@ p { margin: 0 0 1em; }
 }
 @media (min-width: 768px) {
   /* 3つの箱の「質問」と「青い答え」の高さを、それぞれ横一列でそろえる */
-  .trouble-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; }
-  .trouble-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .trouble-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; }
+  .trouble-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
 }
 
 /* ---------- 3 想い ---------- */
@@ -329,7 +331,7 @@ p { margin: 0 0 1em; }
     text-wrap: balance; word-break: auto-phrase; overflow-wrap: anywhere;
   }
   .step-head h3 { word-break: normal; }
-  .step-head h3 small { display: inline-block; }
+  .step-head h3 small { display: block; }
   .hero-title { font-size: min(24px, 6.1vw); letter-spacing: .02em; }
   .hero-date { font-size: min(15px, 4.1vw); }
 }
